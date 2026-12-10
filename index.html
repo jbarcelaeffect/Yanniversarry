@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy 1st Anniversary, Yanni</title>
+<meta name="claude:search" content="A crimson red anniversary love page that opens from a tappable envelope. Viewers swipe through a gallery of couple photos and tap each one to flip it and read a sweet message. It ends with a love letter and a playful yes-or-no question with floating hearts. Similar to a digital love letter or scrapbook card.">
+<style>@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}</style>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--crimson:#b3122e;--deep:#6e0a1c;--dark:#3d0510;--rose:#ff6b81;--cream:#fff4f2}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:'Quicksand',sans-serif;color:var(--cream);background:radial-gradient(circle at 50% 20%,var(--crimson),var(--deep) 60%,var(--dark));background-attachment:fixed;overflow-x:hidden;min-height:100vh}
+.script{font-family:'Dancing Script',cursive}
+#hearts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.fh{position:absolute;bottom:-40px;animation:rise linear forwards;opacity:.7}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+section{position:relative;z-index:1;min-height:100vh;min-height:100dvh;display:none;flex-direction:column;align-items:center;justify-content:center;padding:28px 18px;text-align:center}
+section.show{display:flex;animation:fade .7s ease}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(2.6rem,11vw,4.2rem);line-height:1.05;text-shadow:0 4px 18px rgba(0,0,0,.35)}
+h2{font-size:clamp(2rem,8vw,3rem);margin-bottom:6px}
+p.sub{opacity:.9;font-size:1.05rem;max-width:420px;margin:12px auto 0;line-height:1.55}
+.btn{margin-top:26px;border:none;background:var(--cream);color:var(--crimson);font:700 1.05rem 'Quicksand';padding:14px 30px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.3);cursor:pointer;transition:transform .2s}
+.btn:active{transform:scale(.94)}
+.btn.ghost{background:transparent;color:var(--cream);border:2px solid var(--cream)}
+/* envelope */
+.env{width:min(78vw,300px);aspect-ratio:4/3;position:relative;cursor:pointer;margin:20px 0;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.env .body{position:absolute;inset:0;background:var(--cream);border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.env .flap{position:absolute;inset:0 0 40% 0;background:#f6d6d6;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:10px 10px 0 0;transform-origin:top;transition:transform .6s}
+.env .seal{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);font-size:3rem;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.env.open .flap{transform:rotateX(180deg)}
+.tap{font-size:.95rem;opacity:.85;letter-spacing:.08em;text-transform:uppercase}
+/* gallery */
+.counter{font-size:.9rem;opacity:.85;margin-bottom:14px;letter-spacing:.06em}
+.stage{width:min(88vw,380px);aspect-ratio:3/4;perspective:1200px;position:relative;touch-action:pan-y}
+.card{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.5,1);cursor:pointer}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.front{background:#fff;padding:12px 12px 52px}
+.front img{width:100%;height:100%;object-fit:cover;border-radius:6px;display:block}
+.front .cap{position:absolute;bottom:12px;left:0;right:0;color:var(--crimson);font:700 1.5rem 'Dancing Script'}
+.back{transform:rotateY(180deg);background:linear-gradient(160deg,var(--cream),#ffd9de);color:var(--deep);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 26px}
+.back .big{font-size:2.6rem;margin-bottom:12px}
+.back .msg{font:700 1.75rem/1.3 'Dancing Script'}
+.back .small{margin-top:16px;font-size:.95rem;opacity:.75}
+.hint{margin-top:14px;font-size:.85rem;opacity:.8}
+.nav{display:flex;gap:14px;margin-top:14px;align-items:center}
+.nav button{width:52px;height:52px;border-radius:50%;border:2px solid var(--cream);background:rgba(255,255,255,.08);color:var(--cream);font-size:1.4rem;cursor:pointer}
+.nav button:disabled{opacity:.3}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:260px;margin-top:14px}
+.dots span{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35);transition:.3s}
+.dots span.on{background:var(--cream);width:20px;border-radius:4px}
+/* letter */
+.letter{background:var(--cream);color:var(--deep);max-width:440px;width:100%;border-radius:18px;padding:30px 24px;box-shadow:0 18px 40px rgba(0,0,0,.4);text-align:left;line-height:1.65;font-size:1.02rem}
+.letter h2{color:var(--crimson);text-align:center}
+.letter p{margin-top:12px}
+.letter .sign{font:700 1.6rem 'Dancing Script';color:var(--crimson);text-align:right;margin-top:18px}
+.q{position:relative;height:90px;width:100%;max-width:320px;margin-top:10px}
+.q .btn{position:absolute;margin:0;transition:left .25s,top .25s}
+#yes{left:10%;top:10px}#no{left:58%;top:10px}
+.final h1{font-size:clamp(2.4rem,10vw,3.8rem)}
+.pulse{font-size:5rem;animation:pulse 1s ease-in-out infinite;margin-bottom:10px}
+@keyframes pulse{50%{transform:scale(1.18)}}
+</style>
+</head>
+<body>
+<div id="hearts"></div>
+
+<!-- 1 envelope -->
+<section id="s1" class="show">
+  <p class="tap">a little something for</p>
+  <h1 class="script">Yanni</h1>
+  <div class="env" id="env" onclick="openEnv()">
+    <div class="body"></div><div class="flap"></div><div class="seal">💌</div>
+  </div>
+  <p class="tap">tap the envelope</p>
+</section>
+
+<!-- 2 intro -->
+<section id="s2">
+  <h1 class="script">Happy 1st Anniversary, my love</h1>
+  <p class="sub">Isang buong taong minamahal ka. 💗<br>Tap each photo to read what my heart wanted to say.</p>
+  <button class="btn" onclick="go('s3')">Let's go 💗</button>
+</section>
+
+<!-- 3 gallery -->
+<section id="s3">
+  <h2 class="script">Our Year in Photos</h2>
+  <div class="counter" id="counter">1 / 13</div>
+  <div class="stage" id="stage">
+    <div class="card" id="card" onclick="flip()">
+      <div class="face front"><img id="pic" alt="Us"><div class="cap" id="cap"></div></div>
+      <div class="face back"><div class="big" id="emoji"></div><div class="msg" id="msg"></div><div class="small">tap to flip back</div></div>
+    </div>
+  </div>
+  <div class="hint">tap to flip · swipe for more</div>
+  <div class="nav">
+    <button id="prev" onclick="move(-1)" aria-label="Previous">‹</button>
+    <button id="next" onclick="move(1)" aria-label="Next">›</button>
+  </div>
+  <div class="dots" id="dots"></div>
+  <button class="btn" id="toLetter" style="display:none" onclick="go('s4')">One more thing… 💌</button>
+</section>
+
+<!-- 4 letter -->
+<section id="s4">
+  <div class="letter">
+    <h2 class="script">To my Yanni,</h2>
+    <p>A year ago, I got lucky. Lucky to meet you and finally having you.</p>
+    <p>Thank you for every laugh, every hug, every kisses and for staying everyday.</p>
+    <p>Congratulations sa ating dalawa. More years to come. I love you pretty Yanni. 💗</p>
+    <div class="sign">Forever yours,<br>JC</div>
+  </div>
+  <button class="btn" onclick="go('s5')">Open the last page 🎀</button>
+</section>
+
+<!-- 5 question -->
+<section id="s5">
+  <h1 class="script">Yanni, will you be my girl for another year?</h1>
+  <p class="sub">(and the year after that, and the one after that…)</p>
+  <div class="q" id="q">
+    <button class="btn" id="yes" onclick="yes()">Yes! 💖</button>
+    <button class="btn ghost" id="no">No</button>
+  </div>
+</section>
+
+<!-- 6 final -->
+<section id="s6" class="final">
+  <div class="pulse">❤️</div>
+  <h1 class="script">I knew you'd say yes!</h1>
+  <p class="sub">Happy 1st Anniversary, my love. Can't wait for year two. 🥂</p>
+  <button class="btn ghost" onclick="restart()">Watch again ↺</button>
+</section>
+
+<script>
+const photos=[
+ {f:12,cap:"Our first photo together",emoji:"🍕",msg:"The very first one. I didn't know it yet, but this was the start of my favorite story."},
+ {f:1,cap:"Binondo, pagkain at akin",emoji:"🥟",msg:"Food trip in Binondo with my favorite person. Busog ang tiyan, busog ang puso."},
+ {f:2,cap:"Bus, pamasahe at Us",emoji:"🚌",msg:"Long rides don't feel long when you're sleeping next to me."},
+ {f:3,cap:"Home",emoji:"🏡",msg:"Home isn't a place anymore. It's wherever I can cuddle you like this."},
+ {f:4,cap:"Movie dateee",emoji:"🍿",msg:"We paid for a movie and slept through it together. Best date ever."},
+ {f:5,cap:"Sakin kalang sasaya",emoji:"☀️",msg:"That smile is my favorite view. Sakin lang 'yan ha."},
+ {f:6,cap:"Sarap ng balakubak / Mall datess",emoji:"🛍️",msg:"Mall dates, mirror selfies, and stolen kisses on your head. Always."},
+ {f:7,cap:"Ganda mo",emoji:"😍",msg:"Ganda mo. That's it, that's the message."},
+ {f:8,cap:"😘",emoji:"💋",msg:"Even your pouty face is my favorite face. Kiss na lang kita."},
+ {f:9,cap:"Blehh",emoji:"😛",msg:"Two weirdos, one couch. I wouldn't be silly with anyone else."},
+ {f:10,cap:"take two",emoji:"💚",msg:"Had to include the second shot. One photo of us is never enough."},
+ {f:13,cap:"Let me hold your hand",emoji:"🤝",msg:"Let me hold your hand for the next years."},
+ {f:11,cap:"Happy Anyeowverssaryyy",emoji:"🐱",msg:"Even the cat says Happy Anyeowverssaryyy! 🐾"}
+];
+let i=0;
+const $=id=>document.getElementById(id);
+const dots=$('dots');
+photos.forEach((p,k)=>{const d=document.createElement('span');dots.appendChild(d);const im=new Image();im.src=`img/p${p.f}.jpg`});
+function render(){
+  $('card').classList.remove('flip');
+  setTimeout(()=>{
+    const p=photos[i];
+    $('pic').src=`img/p${p.f}.jpg`;$('cap').textContent=p.cap;$('emoji').textContent=p.emoji;$('msg').textContent=p.msg;
+  },i===0&&!render.done?0:200);
+  render.done=true;
+  $('counter').textContent=`${i+1} / ${photos.length}`;
+  [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));
+  $('prev').disabled=i===0;$('next').disabled=i===photos.length-1;
+  if(i===photos.length-1)$('toLetter').style.display='inline-block';
+}
+function flip(){$('card').classList.toggle('flip');burst(4)}
+function move(d){const n=i+d;if(n<0||n>=photos.length)return;i=n;render()}
+let sx=null;
+$('stage').addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+$('stage').addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50){move(dx<0?1:-1)}sx=null});
+function go(id){document.querySelectorAll('section').forEach(s=>s.classList.remove('show'));$(id).classList.add('show');window.scrollTo(0,0);if(id==='s3')render();burst(8)}
+function openEnv(){$('env').classList.add('open');burst(14);setTimeout(()=>go('s2'),800)}
+const no=$('no');
+function dodge(e){e&&e.preventDefault();const q=$('q').getBoundingClientRect();no.style.left=Math.random()*(q.width-90)+'px';no.style.top=Math.random()*60+'px';const msgs=["Nope 🙈","Try again","Wrong button","Nice try 😜","Only Yes works"];no.textContent=msgs[Math.floor(Math.random()*msgs.length)]}
+no.addEventListener('mouseover',dodge);no.addEventListener('touchstart',dodge);no.addEventListener('click',dodge);
+function yes(){go('s6');let n=0;const t=setInterval(()=>{burst(10);if(++n>6)clearInterval(t)},350)}
+function restart(){i=0;$('env').classList.remove('open');$('toLetter').style.display='none';no.style.left='58%';no.style.top='10px';no.textContent='No';go('s1')}
+const H=['❤️','💖','💗','💕','🌹','✨'];
+function heart(){const h=document.createElement('div');h.className='fh';h.textContent=H[Math.floor(Math.random()*H.length)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(14+Math.random()*22)+'px';h.style.animationDuration=(5+Math.random()*5)+'s';$('hearts').appendChild(h);setTimeout(()=>h.remove(),10000)}
+function burst(n){for(let k=0;k<n;k++)setTimeout(heart,k*60)}
+setInterval(heart,700);
+</script>
+</body>
+</html>
